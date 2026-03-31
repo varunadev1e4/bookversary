@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream-100 text-ink-900 font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #E8B84B;
+    color: #1A1208;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-ink-900 text-cream-100 font-sans font-medium rounded-full text-sm tracking-wide transition-all duration-300 hover:bg-ink-700 hover:shadow-warm-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-ink-900 text-ink-900 font-sans font-medium rounded-full text-sm tracking-wide transition-all duration-300 hover:bg-ink-900 hover:text-cream-100 hover:-translate-y-0.5;
+  }
+  .btn-gold {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-amber-gold text-cream-50 font-sans font-medium rounded-full text-sm tracking-wide transition-all duration-300 hover:bg-amber-light hover:shadow-warm-lg hover:-translate-y-0.5;
+  }
+  .card {
+    @apply bg-cream-50 rounded-2xl p-6 shadow-warm border border-cream-200 transition-all duration-300 hover:shadow-warm-lg hover:-translate-y-1;
+  }
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold text-ink-900 leading-tight;
+  }
+  .section-subtitle {
+    @apply font-body text-ink-600 text-lg leading-relaxed;
+  }
+  .page-header {
+    @apply pt-32 pb-16 text-center;
+  }
+  .ornament {
+    @apply text-amber-gold text-2xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FFF8F0; }
+::-webkit-scrollbar-thumb { background: #C8922A; border-radius: 3px; }
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+/* Texture overlay */
+.texture-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%231A1208' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Animated underline */
+.animated-link {
+  position: relative;
+  text-decoration: none;
+}
+.animated-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+.animated-link:hover::after {
+  width: 100%;
+}
